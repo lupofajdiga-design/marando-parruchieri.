@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marando Parrucchieri · Porta Venezia · Milano</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold: #c9a96e;
+      --gold-light: rgba(201,169,110,0.15);
+      --gold-border: rgba(201,169,110,0.3);
+      --bg: #0a0a0a;
+      --bg2: #111111;
+      --bg3: #161410;
+      --text: #f0ece4;
+      --text-muted: rgba(240,236,228,0.55);
+      --text-dim: rgba(240,236,228,0.35);
+      --border: rgba(240,236,228,0.1);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 3rem;
+      background: rgba(10,10,10,0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 0.5px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: var(--gold);
+      letter-spacing: 0.06em;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--gold); }
+
+    .btn-book {
+      background: var(--gold);
+      color: #0a0a0a;
+      border: none;
+      padding: 0.6rem 1.4rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border-radius: 2px;
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+
+    .btn-book:hover { opacity: 0.85; }
+
+    /* ── HERO ── */
+    #home {
+      min-height: 90vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 4rem;
+      padding: 6rem 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #home::before {
+      content: '';
+      position: absolute;
+      right: -100px;
+      top: -100px;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(201,169,110,0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--gold-light);
+      border: 0.5px solid var(--gold-border);
+      padding: 0.35rem 0.9rem;
+      border-radius: 2px;
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.2rem;
+    }
+
+    .hero-tag {
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.4rem;
+      font-weight: 400;
+      line-height: 1.12;
+      margin-bottom: 1.4rem;
+      color: var(--text);
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .hero-desc {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      max-width: 400px;
+      margin-bottom: 2rem;
+      line-height: 1.75;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: #0a0a0a;
+      border: none;
+      padding: 0.8rem 1.8rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border-radius: 2px;
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+
+    .btn-primary:hover { opacity: 0.85; }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-muted);
+      border: 0.5px solid rgba(240,236,228,0.25);
+      padding: 0.8rem 1.6rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border-radius: 2px;
+      text-decoration: none;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+
+    .hero-visual {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .hero-circle {
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      background: var(--bg3);
+      border: 0.5px solid var(--gold-border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .hero-circle .big-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.5rem;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .hero-circle .big-label {
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-top: 0.4rem;
+    }
+
+    .hero-circle .hr {
+      width: 35px;
+      height: 0.5px;
+      background: var(--gold-border);
+      margin: 1rem auto;
+    }
+
+    .hero-circle .sub-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      color: var(--text);
+    }
+
+    .hero-circle .sub-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-top: 0.3rem;
+    }
+
+    /* ── SECTION COMMONS ── */
+    section { padding: 5rem 3rem; }
+
+    .section-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.6rem;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      font-weight: 400;
+      color: var(--text);
+      margin-bottom: 1rem;
+    }
+
+    .section-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      max-width: 540px;
+      line-height: 1.75;
+      margin-bottom: 3rem;
+    }
+
+    .divider {
+      border: none;
+      border-top: 0.5px solid var(--border);
+      margin: 0;
+    }
+
+    /* ── SALONE ── */
+    #salone { background: var(--bg2); }
+
+    .salone-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .salone-img-placeholder {
+      aspect-ratio: 4/5;
+      background: var(--bg3);
+      border: 0.5px solid var(--border);
+      border-radius: 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      color: var(--text-dim);
+    }
+
+    .salone-img-placeholder svg { opacity: 0.3; }
+
+    .salone-img-placeholder span {
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .salone-features {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .salone-feature {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+
+    .salone-feature-icon {
+      width: 36px;
+      height: 36px;
+      border: 0.5px solid var(--gold-border);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    .salone-feature-text strong {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 0.2rem;
+    }
+
+    .salone-feature-text span {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* ── SERVIZI ── */
+    #servizi { background: var(--bg); }
+
+    .servizi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--border);
+    }
+
+    .servizio-card {
+      background: var(--bg);
+      padding: 2rem 1.6rem;
+      transition: background 0.2s;
+      cursor: default;
+    }
+
+    .servizio-card:hover { background: var(--bg2); }
+
+    .servizio-icon {
+      width: 38px;
+      height: 38px;
+      border: 0.5px solid var(--gold-border);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      margin-bottom: 1.2rem;
+      font-size: 1rem;
+    }
+
+    .servizio-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: var(--text);
+      margin-bottom: 0.5rem;
+    }
+
+    .servizio-desc {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 1.2rem;
+    }
+
+    .servizio-price {
+      font-size: 0.78rem;
+      color: var(--gold);
+      letter-spacing: 0.06em;
+    }
+
+    /* ── GALLERY ── */
+    #gallery { background: var(--bg2); }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .gallery-item {
+      aspect-ratio: 1;
+      background: var(--bg3);
+      border: 0.5px solid var(--border);
+      border-radius: 2px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      color: var(--text-dim);
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: border-color 0.2s;
+    }
+
+    .gallery-item:hover { border-color: var(--gold-border); }
+
+    .gallery-item svg { opacity: 0.25; }
+
+    .gallery-item.tall {
+      grid-row: span 2;
+      aspect-ratio: auto;
+    }
+
+    /* ── GIFT CARD ── */
+    #giftcard { background: var(--bg); }
+
+    .giftcard-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .giftcard-visual {
+      aspect-ratio: 16/9;
+      background: linear-gradient(135deg, #1c1610 0%, #2a200e 50%, #1c1610 100%);
+      border: 0.5px solid var(--gold-border);
+      border-radius: 8px;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .giftcard-visual .gc-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      color: var(--gold);
+    }
+
+    .giftcard-visual .gc-center {
+      text-align: center;
+    }
+
+    .giftcard-visual .gc-center p {
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-bottom: 0.5rem;
+    }
+
+    .giftcard-visual .gc-center strong {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      color: var(--text);
+      font-weight: 400;
+    }
+
+    .giftcard-visual .gc-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    .giftcard-visual .gc-bottom span {
+      font-size: 0.68rem;
+      color: var(--text-dim);
+      letter-spacing: 0.1em;
+    }
+
+    .giftcard-amounts {
+      display: flex;
+      gap: 0.8rem;
+      margin: 1.5rem 0 2rem;
+      flex-wrap: wrap;
+    }
+
+    .amount-pill {
+      background: transparent;
+      border: 0.5px solid var(--border);
+      color: var(--text-muted);
+      padding: 0.5rem 1.2rem;
+      border-radius: 2px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .amount-pill:hover,
+    .amount-pill.active {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: var(--gold-light);
+    }
+
+    /* ── CONTATTI ── */
+    #contatti { background: var(--bg2); }
+
+    .contatti-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+    }
+
+    .contact-items {
+      display: flex;
+      flex-direction: column;
+      gap: 1.8rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .contact-item {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+
+    .contact-icon {
+      width: 40px;
+      height: 40px;
+      border: 0.5px solid var(--gold-border);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      flex-shrink: 0;
+      font-size: 1rem;
+    }
+
+    .contact-item strong {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 0.25rem;
+    }
+
+    .contact-item span {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .orari-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .orari-table tr {
+      border-bottom: 0.5px solid var(--border);
+    }
+
+    .orari-table td {
+      padding: 0.75rem 0;
+      font-size: 0.85rem;
+    }
+
+    .orari-table td:first-child { color: var(--text-muted); }
+    .orari-table td:last-child { text-align: right; color: var(--text); }
+
+    .orari-table tr.today td { color: var(--gold); }
+
+    .closed { color: var(--text-dim) !important; }
+
+    /* ── FORM ── */
+    .form-group {
+      margin-bottom: 1.2rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      background: var(--bg);
+      border: 0.5px solid var(--border);
+      color: var(--text);
+      padding: 0.75rem 1rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.88rem;
+      border-radius: 2px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      border-color: var(--gold);
+    }
+
+    .form-group textarea { resize: vertical; min-height: 100px; }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 2rem 3rem;
+      border-top: 0.5px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: var(--gold);
+    }
+
+    .footer-copy {
+      font-size: 0.75rem;
+      color: var(--text-dim);
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .footer-social a {
+      width: 34px;
+      height: 34px;
+      border: 0.5px solid var(--border);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .footer-social a:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* ── INFOBAR ── */
+    .info-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 0.5px solid var(--border);
+      border-bottom: 0.5px solid var(--border);
+      background: var(--bg3);
+    }
+
+    .info-item {
+      padding: 1.4rem 3rem;
+      border-right: 0.5px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .info-item:last-child { border-right: none; }
+
+    .info-icon { color: var(--gold); font-size: 1.1rem; flex-shrink: 0; }
+
+    .info-text strong {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 0.15rem;
+    }
+
+    .info-text span {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* ── SCROLLBAR ── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: rgba(201,169,110,0.3); border-radius: 3px; }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#home" class="nav-logo">Marando</a>
+    <ul class="nav-links">
+      <li><a href="#salone">Salone</a></li>
+      <li><a href="#servizi">Servizi</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#giftcard">Gift Card</a></li>
+      <li><a href="#contatti">Contatti</a></li>
+    </ul>
+    <a href="#contatti" class="btn-book">Prenota ora</a>
+  </nav>
+
+  <!-- HERO -->
+  <section id="home">
+    <div>
+      <div class="hero-badge">★ Centro Degradé Joelle certificato</div>
+      <p class="hero-tag">Parrucchieri · Porta Venezia · Milano</p>
+      <h1 class="hero-title">Il colore<br>che <em>ti appartiene</em></h1>
+      <p class="hero-desc">Specialisti nella tecnica Degradé Joelle, la colorazione verticale che elimina la ricrescita visibile e rispetta la salute dei tuoi capelli.</p>
+      <div class="hero-actions">
+        <a href="#contatti" class="btn-primary">Prenota appuntamento</a>
+        <a href="#servizi" class="btn-ghost">Scopri i servizi</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-circle">
+        <div class="big-num">15+</div>
+        <div class="big-label">anni di esperienza</div>
+        <div class="hr"></div>
+        <div class="sub-num">4.5 ★</div>
+        <div class="sub-label">80 recensioni Google</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INFO BAR -->
+  <div class="info-bar">
+    <div class="info-item">
+      <div class="info-icon">📍</div>
+      <div class="info-text">
+        <strong>Dove siamo</strong>
+        <span>P.zza Oberdan 3, Porta Venezia</span>
+      </div>
+    </div>
+    <div class="info-item">
+      <div class="info-icon">🕐</div>
+      <div class="info-text">
+        <strong>Orari</strong>
+        <span>Lun–Sab 9:30–19:30 · Dom chiuso</span>
+      </div>
+    </div>
+    <div class="info-item">
+      <div class="info-icon">📞</div>
+      <div class="info-text">
+        <strong>Chiamaci</strong>
+        <span>02 2940 3592</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SALONE -->
+  <section id="salone">
+    <div class="salone-grid">
+      <div class="salone-img-placeholder">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/>
+        </svg>
+        <span>Foto del salone</span>
+      </div>
+      <div>
+        <p class="section-label">Chi siamo</p>
+        <h2 class="section-title">Il tuo salone<br>di fiducia a Milano</h2>
+        <p class="section-desc">Da oltre 15 anni Francesco Marando e il suo team accolgono le clienti in un ambiente raffinato nel cuore di Porta Venezia. Ogni trattamento è personalizzato, ogni risultato è studiato per valorizzare la bellezza naturale.</p>
+        <div class="salone-features">
+          <div class="salone-feature">
+            <div class="salone-feature-icon">✦</div>
+            <div class="salone-feature-text">
+              <strong>Tecnica Degradé Joelle certificata</strong>
+              <span>Siamo uno dei pochi saloni certificati a Milano per questa tecnica esclusiva di colorazione verticale.</span>
+            </div>
+          </div>
+          <div class="salone-feature">
+            <div class="salone-feature-icon">✦</div>
+            <div class="salone-feature-text">
+              <strong>Prodotti di alta qualità</strong>
+              <span>Utilizziamo solo prodotti professionali selezionati per rispettare la salute e la vitalità dei capelli.</span>
+            </div>
+          </div>
+          <div class="salone-feature">
+            <div class="salone-feature-icon">✦</div>
+            <div class="salone-feature-text">
+              <strong>Consulenza personalizzata</strong>
+              <span>Ogni appuntamento inizia con una consulenza per capire le tue esigenze e trovare il look perfetto per te.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- SERVIZI -->
+  <section id="servizi">
+    <p class="section-label">Cosa facciamo</p>
+    <h2 class="section-title">I nostri servizi</h2>
+    <p class="section-desc">Dal taglio alla colorazione, offriamo una gamma completa di trattamenti per prenderci cura dei tuoi capelli in ogni occasione.</p>
+    <div class="servizi-grid">
+      <div class="servizio-card">
+        <div class="servizio-icon">✦</div>
+        <p class="servizio-name">Degradé Joelle</p>
+        <p class="servizio-desc">La nostra specialità. Colorazione verticale senza ricrescita visibile, sana e duratura. Risultati naturali e luminosi garantiti.</p>
+        <span class="servizio-price">Da 80 €</span>
+      </div>
+      <div class="servizio-card">
+        <div class="servizio-icon">✂</div>
+        <p class="servizio-name">Taglio & Piega</p>
+        <p class="servizio-desc">Taglio personalizzato in base alla forma del viso e alla struttura del capello. Piega professionale con finishing impeccabile.</p>
+        <span class="servizio-price">Da 35 €</span>
+      </div>
+      <div class="servizio-card">
+        <div class="servizio-icon">☀</div>
+        <p class="servizio-name">Meches & Shatush</p>
+        <p class="servizio-desc">Effetti luce naturali e sfumature su misura. Colpi di sole, babylights e shatush per una chioma sempre luminosa.</p>
+        <span class="servizio-price">Da 60 €</span>
+      </div>
+      <div class="servizio-card">
+        <div class="servizio-icon">◈</div>
+        <p class="servizio-name">Trattamenti</p>
+        <p class="servizio-desc">Trattamenti ristrutturanti, idratanti e anticrespo per restituire forza e salute ai capelli più fragili o stressati.</p>
+        <span class="servizio-price">Da 25 €</span>
+      </div>
+      <div class="servizio-card">
+        <div class="servizio-icon">◇</div>
+        <p class="servizio-name">Colore completo</p>
+        <p class="servizio-desc">Copertura completa dei capelli bianchi con colori professionali che rispettano il cuoio capelluto e durano nel tempo.</p>
+        <span class="servizio-price">Da 55 €</span>
+      </div>
+      <div class="servizio-card">
+        <div class="servizio-icon">♦</div>
+        <p class="servizio-name">Acconciature</p>
+        <p class="servizio-desc">Raccolti, onde, styling per occasioni speciali. Per matrimoni, cerimonie o semplicemente per sentirti al meglio.</p>
+        <span class="servizio-price">Da 45 €</span>
+      </div>
+    </div>
+    <div style="margin-top: 2.5rem; text-align: center;">
+      <a href="#contatti" class="btn-primary">Prenota il tuo servizio</a>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- GALLERY -->
+  <section id="gallery">
+    <p class="section-label">I nostri lavori</p>
+    <h2 class="section-title">Gallery</h2>
+    <p class="section-desc">Ogni capello è un'opera unica. Sfoglia alcuni dei nostri lavori e lasciati ispirare.</p>
+    <div class="gallery-grid">
+      <div class="gallery-item tall">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/>
+        </svg>
+        <span>Foto 1</span>
+      </div>
+      <div class="gallery-item">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/>
+        </svg>
+        <span>Foto 2</span>
+      </div>
+      <div class="gallery-item">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/>
+        </svg>
+        <span>Foto 3</span>
+      </div>
+      <div class="gallery-item">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/>
+        </svg>
+        <span>Foto 4</span>
+      </div>
+      <div class="gallery-item">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/>
+        </svg>
+        <span>Foto 5</span>
+      </div>
+      <div class="gallery-item tall">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/>
+        </svg>
+        <span>Foto 6</span>
+      </div>
+      <div class="gallery-item">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/>
+        </svg>
+        <span>Foto 7</span>
+      </div>
+      <div class="gallery-item">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/>
+        </svg>
+        <span>Foto 8</span>
+      </div>
+    </div>
+    <p style="margin-top: 1.5rem; font-size: 0.8rem; color: var(--text-dim); text-align: center;">Le foto dei lavori reali verranno inserite in questa sezione</p>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- GIFT CARD -->
+  <section id="giftcard">
+    <div class="giftcard-layout">
+      <div>
+        <p class="section-label">Regala bellezza</p>
+        <h2 class="section-title">Gift Card</h2>
+        <p class="section-desc">Fai un regalo speciale a chi ami. Le nostre gift card sono valide per tutti i servizi del salone e non hanno scadenza.</p>
+        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem;">Scegli l'importo:</p>
+        <div class="giftcard-amounts">
+          <button class="amount-pill active" onclick="selectAmount(this, '30 €')">30 €</button>
+          <button class="amount-pill" onclick="selectAmount(this, '50 €')">50 €</button>
+          <button class="amount-pill" onclick="selectAmount(this, '80 €')">80 €</button>
+          <button class="amount-pill" onclick="selectAmount(this, '100 €')">100 €</button>
+          <button class="amount-pill" onclick="selectAmount(this, 'Importo libero')">Importo libero</button>
+        </div>
+        <a href="mailto:info@marandoparrucchieri.it?subject=Richiesta Gift Card" class="btn-primary">Richiedi la gift card</a>
+      </div>
+      <div>
+        <div class="giftcard-visual" id="gc-card">
+          <div class="gc-logo">Marando</div>
+          <div class="gc-center">
+            <p>Gift Card · Valore</p>
+            <strong id="gc-amount">30 €</strong>
+          </div>
+          <div class="gc-bottom">
+            <span>Porta Venezia · Milano</span>
+            <span>Valida per tutti i servizi</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- CONTATTI -->
+  <section id="contatti">
+    <div class="contatti-grid">
+      <div>
+        <p class="section-label">Vieni a trovarci</p>
+        <h2 class="section-title">Contatti &<br>Prenotazioni</h2>
+        <div class="contact-items">
+          <div class="contact-item">
+            <div class="contact-icon">📍</div>
+            <div>
+              <strong>Indirizzo</strong>
+              <span>Piazza Guglielmo Oberdan 3<br>20129 Milano (Porta Venezia)</span>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">📞</div>
+            <div>
+              <strong>Telefono</strong>
+              <span><a href="tel:+390229403592" style="color: var(--gold); text-decoration: none;">02 2940 3592</a></span>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">✉</div>
+            <div>
+              <strong>Email</strong>
+              <span><a href="mailto:info@marandoparrucchieri.it" style="color: var(--gold); text-decoration: none;">info@marandoparrucchieri.it</a></span>
+            </div>
+          </div>
+        </div>
+        <p style="font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem;">Orari di apertura</p>
+        <table class="orari-table">
+          <tr><td>Lunedì</td><td>9:30 – 19:30</td></tr>
+          <tr><td>Martedì</td><td>9:30 – 19:30</td></tr>
+          <tr><td>Mercoledì</td><td>9:30 – 19:30</td></tr>
+          <tr><td>Giovedì</td><td>9:30 – 21:00</td></tr>
+          <tr><td>Venerdì</td><td>9:30 – 19:30</td></tr>
+          <tr><td>Sabato</td><td>9:00 – 19:30</td></tr>
+          <tr><td>Domenica</td><td class="closed">Chiuso</td></tr>
+        </table>
+      </div>
+      <div>
+        <p style="font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.5rem;">Scrivi o prenota</p>
+        <form onsubmit="handleSubmit(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Nome</label>
+              <input type="text" placeholder="Il tuo nome" />
+            </div>
+            <div class="form-group">
+              <label>Telefono</label>
+              <input type="tel" placeholder="+39 ..." />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" placeholder="tuaemail@esempio.com" />
+          </div>
+          <div class="form-group">
+            <label>Servizio desiderato</label>
+            <select>
+              <option value="">Seleziona un servizio</option>
+              <option>Degradé Joelle</option>
+              <option>Taglio & Piega</option>
+              <option>Meches & Shatush</option>
+              <option>Trattamento</option>
+              <option>Colore completo</option>
+              <option>Acconciatura</option>
+              <option>Altro</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Messaggio</label>
+            <textarea placeholder="Scrivi qui la tua richiesta o il giorno preferito..."></textarea>
+          </div>
+          <button type="submit" class="btn-primary" style="width: 100%;">Invia richiesta</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">Marando Parrucchieri</div>
+    <p class="footer-copy">© 2025 Marando Parrucchieri · P.IVA 04620120966 · Privacy Policy</p>
+    <div class="footer-social">
+      <a href="https://www.facebook.com/marandoparrucchieri/" target="_blank" title="Facebook">f</a>
+      <a href="https://instagram.com/marando_parrucchieri/" target="_blank" title="Instagram">ig</a>
+      <a href="https://twitter.com/marandoparrucchieri" target="_blank" title="X / Twitter">𝕏</a>
+    </div>
+  </footer>
+
+  <script>
+    function selectAmount(el, val) {
+      document.querySelectorAll('.amount-pill').forEach(p => p.classList.remove('active'));
+      el.classList.add('active');
+      document.getElementById('gc-amount').textContent = val;
+    }
+
+    function handleSubmit(e) {
+      e.preventDefault();
+      const btn = e.target.querySelector('button[type=submit]');
+      btn.textContent = 'Richiesta inviata ✓';
+      btn.style.background = '#2a6e3f';
+      btn.style.color = '#f0ece4';
+      setTimeout(() => {
+        btn.textContent = 'Invia richiesta';
+        btn.style.background = '';
+        btn.style.color = '';
+        e.target.reset();
+      }, 3000);
+    }
+  </script>
+
+</body>
+</html>
